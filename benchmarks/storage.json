@@ -1,0 +1,838 @@
+{
+  "mode": "storage",
+  "scope": "SQLite write path with fresh temporary databases and simulated labels",
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu": "AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx"
+  },
+  "scenarios": [
+    {
+      "batch_size": 1,
+      "concurrency": 1,
+      "median_transactions_per_second": 330.7,
+      "median_run_p95_ms": 4.056,
+      "runs": [
+        {
+          "duration_seconds": 0.9591006699993159,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 2.8675130006377003,
+            "p95": 4.129634000491933,
+            "p99": 4.913332999421982
+          },
+          "successful_samples_per_second": 312.7930251578429,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 312.7930251578429,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 0.907255556000564,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 2.745359000073222,
+            "p95": 4.0556710000601015,
+            "p99": 4.748715000459924
+          },
+          "successful_samples_per_second": 330.6675809432172,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 330.6675809432172,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 0.8711664379998183,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 2.6704890005930793,
+            "p95": 3.759748000447871,
+            "p99": 3.969065000092087
+          },
+          "successful_samples_per_second": 344.3658833882471,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 344.3658833882471,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 1,
+      "concurrency": 4,
+      "median_transactions_per_second": 299.3,
+      "median_run_p95_ms": 4.499,
+      "runs": [
+        {
+          "duration_seconds": 1.0563583319999452,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 2.8113600001233863,
+            "p95": 4.498539999985951,
+            "p99": 232.46736799956125
+          },
+          "successful_samples_per_second": 283.9945413522952,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 283.9945413522952,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 0.9722104060001584,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 2.78041999990819,
+            "p95": 4.303120999793464,
+            "p99": 332.67060200068954
+          },
+          "successful_samples_per_second": 308.57517894120457,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 308.57517894120457,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.002457320000758,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 2.856408000297961,
+            "p95": 11.073699000007764,
+            "p99": 236.66089499965892
+          },
+          "successful_samples_per_second": 299.26461108566014,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 299.26461108566014,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 1,
+      "concurrency": 20,
+      "median_transactions_per_second": 205.2,
+      "median_run_p95_ms": 533.032,
+      "runs": [
+        {
+          "duration_seconds": 1.5632024320002529,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.1176180000329623,
+            "p95": 533.032293999895,
+            "p99": 1235.7715520001875
+          },
+          "successful_samples_per_second": 191.91372394176997,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 191.91372394176997,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.1241915309992692,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.4747910003716242,
+            "p95": 433.2136620005258,
+            "p99": 935.3578549998929
+          },
+          "successful_samples_per_second": 266.8584415800896,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 266.8584415800896,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.4622880400002032,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.3571079993635067,
+            "p95": 553.8975660001597,
+            "p99": 1136.7959999997765
+          },
+          "successful_samples_per_second": 205.1579386506904,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 1,
+          "transactions": 300,
+          "transactions_per_second": 205.1579386506904,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 20,
+      "concurrency": 1,
+      "median_transactions_per_second": 5639.6,
+      "median_run_p95_ms": 4.809,
+      "runs": [
+        {
+          "duration_seconds": 1.0564346440005465,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.224337000574451,
+            "p95": 4.684319000261894,
+            "p99": 5.980590999570268
+          },
+          "successful_samples_per_second": 283.9740268872182,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 5679.4805377443645,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.1472756350003692,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.5453320006126887,
+            "p95": 5.3258899997672415,
+            "p99": 5.966761999843584
+          },
+          "successful_samples_per_second": 261.48903615468436,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 5229.780723093687,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.0638969649999126,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.2478040002388298,
+            "p95": 4.808778000551683,
+            "p99": 5.488133000653761
+          },
+          "successful_samples_per_second": 281.98219364224303,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 5639.643872844861,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 20,
+      "concurrency": 4,
+      "median_transactions_per_second": 5206.8,
+      "median_run_p95_ms": 12.705,
+      "runs": [
+        {
+          "duration_seconds": 1.152349693999895,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.5578340002757614,
+            "p95": 23.949952999828383,
+            "p99": 334.13324499997543
+          },
+          "successful_samples_per_second": 260.3376401816681,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 5206.752803633362,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.1890081840001585,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.5451220001050388,
+            "p95": 12.438273999578087,
+            "p99": 333.7111079999886
+          },
+          "successful_samples_per_second": 252.31113127473645,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 5046.222625494729,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.1100811900005283,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 3.4387529995001387,
+            "p95": 12.704652000138594,
+            "p99": 334.0192429996023
+          },
+          "successful_samples_per_second": 270.2505030283931,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 5405.010060567862,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 20,
+      "concurrency": 20,
+      "median_transactions_per_second": 4383.5,
+      "median_run_p95_ms": 535.04,
+      "runs": [
+        {
+          "duration_seconds": 1.370371922999766,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 4.272318999937852,
+            "p95": 533.6977670003762,
+            "p99": 1139.2513250002594
+          },
+          "successful_samples_per_second": 218.9186708841022,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 4378.3734176820435,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.3687608999998702,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 4.5266150000315974,
+            "p95": 535.4141269999673,
+            "p99": 1136.6320680008357
+          },
+          "successful_samples_per_second": 219.17633678754885,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 4383.5267357509765,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.3652492600003825,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 5.014462999497482,
+            "p95": 535.0402450003457,
+            "p99": 1138.4402459998455
+          },
+          "successful_samples_per_second": 219.7400934682916,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 20,
+          "transactions": 6000,
+          "transactions_per_second": 4394.801869365832,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 100,
+      "concurrency": 1,
+      "median_transactions_per_second": 19788.2,
+      "median_run_p95_ms": 7.484,
+      "runs": [
+        {
+          "duration_seconds": 1.5003880009999193,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 4.474092999771528,
+            "p95": 7.483874000172364,
+            "p99": 8.275185999991663
+          },
+          "successful_samples_per_second": 199.94827991164144,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 19994.827991164144,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.590485341999738,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 4.6986360002847505,
+            "p95": 7.706320999204763,
+            "p99": 8.633196999653592
+          },
+          "successful_samples_per_second": 188.6216691710004,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 18862.16691710004,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.5160548590001781,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 4.558950999125955,
+            "p95": 7.429258000229311,
+            "p99": 8.474725999803923
+          },
+          "successful_samples_per_second": 197.88202136553738,
+          "mode": "storage",
+          "concurrency": 1,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 19788.202136553737,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 100,
+      "concurrency": 4,
+      "median_transactions_per_second": 17112.0,
+      "median_run_p95_ms": 85.781,
+      "runs": [
+        {
+          "duration_seconds": 1.7553867229999014,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 5.091636999168259,
+            "p95": 112.71787599980598,
+            "p99": 435.3002480002033
+          },
+          "successful_samples_per_second": 170.90251171964508,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 17090.251171964508,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.660264639000161,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 4.745080999782658,
+            "p95": 8.963340999798675,
+            "p99": 537.4036340008388
+          },
+          "successful_samples_per_second": 180.69408511926449,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 18069.40851192645,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 1.7531549509994875,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 5.02528800006985,
+            "p95": 85.78063499953714,
+            "p99": 544.2308360006791
+          },
+          "successful_samples_per_second": 171.1200711773752,
+          "mode": "storage",
+          "concurrency": 4,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 17112.00711773752,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "batch_size": 100,
+      "concurrency": 20,
+      "median_transactions_per_second": 13874.0,
+      "median_run_p95_ms": 736.3,
+      "runs": [
+        {
+          "duration_seconds": 2.1140767679999044,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 23.685451000346802,
+            "p95": 737.9981209996913,
+            "p99": 1338.3289920002426
+          },
+          "successful_samples_per_second": 141.9059158782703,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 14190.59158782703,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 2.1623241759998564,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 25.9204009998939,
+            "p95": 736.3004319995525,
+            "p99": 1237.5446669993835
+          },
+          "successful_samples_per_second": 138.73960404724252,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 13873.960404724252,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        },
+        {
+          "duration_seconds": 2.2615875460005554,
+          "samples": 300,
+          "successful_samples": 300,
+          "warmup_samples": 30,
+          "warmup_failures": 0,
+          "failures_by_type": {},
+          "latency_ms": {
+            "p50": 26.53061199998774,
+            "p95": 647.023339000043,
+            "p99": 1338.6116130004666
+          },
+          "successful_samples_per_second": 132.65018218309834,
+          "mode": "storage",
+          "concurrency": 20,
+          "python": "3.12.3",
+          "system": "Linux",
+          "machine": "x86_64",
+          "transactions_per_batch": 100,
+          "transactions": 30000,
+          "transactions_per_second": 13265.018218309833,
+          "seed_start": 42,
+          "thresholds": {
+            "max_p95_ms": null,
+            "min_transactions_per_second": null
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
