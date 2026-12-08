@@ -1,0 +1,628 @@
+{
+  "scope": "Live single-host Kafka \u2192 shipped XGBoost \u2192 SQLite, and separate FastAPI quarantine reads",
+  "environment": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu": "AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx",
+    "kafka": "apache/kafka:4.1.0",
+    "brokers": 1,
+    "topic_partitions": 1,
+    "uvicorn_workers": 1,
+    "database_bytes": 16281600,
+    "model_sha256": "b41085ee11d07a4a65f74969afde6b2ed3b25a0ebe24b927acf732097ed977e4"
+  },
+  "database_checks_including_warmup": {
+    "receipts": 4950,
+    "transactions": 238590,
+    "fraud_predictions": 39720,
+    "quarantine_records": 39720,
+    "quarantine_mismatches": 0
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "duration_seconds": 6.562762706000285,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 20.440202999452595,
+        "p95": 28.439620000426657,
+        "p99": 41.78523500013398
+      },
+      "successful_samples_per_second": 45.71245578111673,
+      "mode": "stream",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 1,
+      "transactions": 300,
+      "transactions_per_second": 45.71245578111673,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 6.273154743999839,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 19.76781099983782,
+        "p95": 27.596109000114666,
+        "p99": 32.07121299965365
+      },
+      "successful_samples_per_second": 47.82282794585048,
+      "mode": "stream",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 1,
+      "transactions": 300,
+      "transactions_per_second": 47.82282794585048,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 5.912220477000119,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 19.310399000460166,
+        "p95": 25.377308999850356,
+        "p99": 28.641597000387264
+      },
+      "successful_samples_per_second": 50.74235664367866,
+      "mode": "stream",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 1,
+      "transactions": 300,
+      "transactions_per_second": 50.74235664367866,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "duration_seconds": 6.243923646999974,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 20.24483599961968,
+        "p95": 26.859247999709623,
+        "p99": 28.805371999624185
+      },
+      "successful_samples_per_second": 48.04671180502686,
+      "mode": "stream",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 20,
+      "transactions": 6000,
+      "transactions_per_second": 960.9342361005372,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 6.1902402099995015,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 20.053735000146844,
+        "p95": 26.380459999927552,
+        "p99": 29.76543600016157
+      },
+      "successful_samples_per_second": 48.46338588208424,
+      "mode": "stream",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 20,
+      "transactions": 6000,
+      "transactions_per_second": 969.2677176416848,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 6.191081556999961,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 20.09591600017302,
+        "p95": 26.2348309997833,
+        "p99": 28.299413000240747
+      },
+      "successful_samples_per_second": 48.45679987219749,
+      "mode": "stream",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 20,
+      "transactions": 6000,
+      "transactions_per_second": 969.1359974439499,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "duration_seconds": 5.949527796000439,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 77.97558200036292,
+        "p95": 91.98574499987444,
+        "p99": 95.05187700051465
+      },
+      "successful_samples_per_second": 50.42416983103677,
+      "mode": "stream",
+      "concurrency": 4,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 20,
+      "transactions": 6000,
+      "transactions_per_second": 1008.4833966207354,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 6.2614646990004985,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 82.00630999999703,
+        "p95": 97.22399400016002,
+        "p99": 100.70394500053226
+      },
+      "successful_samples_per_second": 47.912112328587945,
+      "mode": "stream",
+      "concurrency": 4,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 20,
+      "transactions": 6000,
+      "transactions_per_second": 958.2422465717589,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 5.893752270999357,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 77.46653200047149,
+        "p95": 90.03992899943114,
+        "p99": 97.01541000049474
+      },
+      "successful_samples_per_second": 50.901358965522206,
+      "mode": "stream",
+      "concurrency": 4,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 20,
+      "transactions": 6000,
+      "transactions_per_second": 1018.0271793104441,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "duration_seconds": 9.9306581310002,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 127.4308160000146,
+        "p95": 170.45968500042363,
+        "p99": 211.7684390004797
+      },
+      "successful_samples_per_second": 30.209478167766154,
+      "mode": "stream",
+      "concurrency": 4,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 100,
+      "transactions": 30000,
+      "transactions_per_second": 3020.9478167766156,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 8.666740175000086,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 111.85335800018947,
+        "p95": 132.54570400022203,
+        "p99": 143.29148800061375
+      },
+      "successful_samples_per_second": 34.61509101950169,
+      "mode": "stream",
+      "concurrency": 4,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 100,
+      "transactions": 30000,
+      "transactions_per_second": 3461.509101950169,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 9.508699889999662,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 124.66960599977028,
+        "p95": 158.44438700059982,
+        "p99": 167.78177799915284
+      },
+      "successful_samples_per_second": 31.550054525909605,
+      "mode": "stream",
+      "concurrency": 4,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 100,
+      "transactions": 30000,
+      "transactions_per_second": 3155.0054525909604,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "duration_seconds": 9.840981616000136,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 663.5647659995811,
+        "p95": 742.2028609998961,
+        "p99": 889.278104999903
+      },
+      "successful_samples_per_second": 30.48476378740914,
+      "mode": "stream",
+      "concurrency": 20,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 100,
+      "transactions": 30000,
+      "transactions_per_second": 3048.476378740914,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 10.043074966000859,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 670.8799830003045,
+        "p95": 748.9313010000842,
+        "p99": 870.428947999244
+      },
+      "successful_samples_per_second": 29.871329350383178,
+      "mode": "stream",
+      "concurrency": 20,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 100,
+      "transactions": 30000,
+      "transactions_per_second": 2987.1329350383176,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 9.679280403999655,
+      "samples": 300,
+      "successful_samples": 300,
+      "warmup_samples": 30,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 602.3282129999643,
+        "p95": 753.4315879993301,
+        "p99": 880.2143290004096
+      },
+      "successful_samples_per_second": 30.99403958542564,
+      "mode": "stream",
+      "concurrency": 20,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "transactions_per_batch": 100,
+      "transactions": 30000,
+      "transactions_per_second": 3099.403958542564,
+      "seed_start": 42,
+      "receipt_poll_interval_ms": 5.0,
+      "thresholds": {
+        "max_p95_ms": null,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "duration_seconds": 2.109185448000062,
+      "samples": 500,
+      "successful_samples": 500,
+      "warmup_samples": 50,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 4.016489999230544,
+        "p95": 5.218777000663977,
+        "p99": 6.458779000240611
+      },
+      "successful_samples_per_second": 237.0583394997827,
+      "mode": "http",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "url_path": "/quarantine",
+      "thresholds": {
+        "max_p95_ms": 200.0,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 1.8638190009996833,
+      "samples": 500,
+      "successful_samples": 500,
+      "warmup_samples": 50,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 3.432947999499447,
+        "p95": 5.19852199977322,
+        "p99": 6.255113999941386
+      },
+      "successful_samples_per_second": 268.26639267644475,
+      "mode": "http",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "url_path": "/quarantine",
+      "thresholds": {
+        "max_p95_ms": 200.0,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 1.8723939969995627,
+      "samples": 500,
+      "successful_samples": 500,
+      "warmup_samples": 50,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 3.5252109992143232,
+        "p95": 4.78155600012542,
+        "p99": 5.561568999837618
+      },
+      "successful_samples_per_second": 267.0378140504777,
+      "mode": "http",
+      "concurrency": 1,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "url_path": "/quarantine",
+      "thresholds": {
+        "max_p95_ms": 200.0,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "duration_seconds": 3.2552936550000595,
+      "samples": 500,
+      "successful_samples": 500,
+      "warmup_samples": 50,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 129.09348199991655,
+        "p95": 175.93575999944733,
+        "p99": 259.67797200064524
+      },
+      "successful_samples_per_second": 153.59597412418108,
+      "mode": "http",
+      "concurrency": 20,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "url_path": "/quarantine",
+      "thresholds": {
+        "max_p95_ms": 200.0,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "duration_seconds": 3.158056805999877,
+      "samples": 500,
+      "successful_samples": 500,
+      "warmup_samples": 50,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 128.96188300055655,
+        "p95": 161.40117499980988,
+        "p99": 171.05620100028318
+      },
+      "successful_samples_per_second": 158.3252077828582,
+      "mode": "http",
+      "concurrency": 20,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "url_path": "/quarantine",
+      "thresholds": {
+        "max_p95_ms": 200.0,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "duration_seconds": 3.2552107960000285,
+      "samples": 500,
+      "successful_samples": 500,
+      "warmup_samples": 50,
+      "warmup_failures": 0,
+      "failures_by_type": {},
+      "latency_ms": {
+        "p50": 128.8637360003122,
+        "p95": 162.31757599962293,
+        "p99": 176.9636939998236
+      },
+      "successful_samples_per_second": 153.59988379689423,
+      "mode": "http",
+      "concurrency": 20,
+      "python": "3.12.3",
+      "system": "Linux",
+      "machine": "x86_64",
+      "url_path": "/quarantine",
+      "thresholds": {
+        "max_p95_ms": 200.0,
+        "min_transactions_per_second": null
+      },
+      "passed": true
+    }
+  ]
+}

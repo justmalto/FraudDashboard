@@ -2,6 +2,7 @@
 # Python / FastAPI
 # ====================
 venv/
+.venv/
 Lib/
 Scripts/
 include/

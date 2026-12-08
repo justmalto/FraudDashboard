@@ -1,68 +1,46 @@
 # combined_service.py
 import json
+import os
+from pathlib import Path
 import threading
 from time import sleep
-from multiprocessing import Process, Queue
+from multiprocessing import get_context
 import asyncio
 import pandas as pd
 import joblib
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Query, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from ctgan import CTGAN
-from kafka import KafkaProducer, KafkaConsumer
-from sqlalchemy import create_engine, Integer, Column, Float, String
-from sqlalchemy.orm import sessionmaker, declarative_base
+from kafka import KafkaProducer, KafkaConsumer, TopicPartition
+from kafka.structs import OffsetAndMetadata
+from sqlalchemy import create_engine
 from contextlib import asynccontextmanager
-import pprint
+from decisions import FEATURES, initialize, list_quarantined, persist_batch
 
 # -----------------------------
 # DATABASE SETUP
 # -----------------------------
-DATABASE_URL = "sqlite:///./ccfraud.db"
+DATABASE_PATH = Path(os.environ.get("FRAUD_DB_PATH", "ccfraud.db")).resolve()
+DATABASE_URL = f"sqlite:///{DATABASE_PATH}"
+KAFKA_BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
+TRANSACTION_TOPIC = os.environ.get("FRAUD_TRANSACTION_TOPIC", "transaction-topic")
+CONSUMER_GROUP = os.environ.get("FRAUD_CONSUMER_GROUP", "fraud-decisions-v1")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
-SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
-Base = declarative_base()
+MODEL_DIRECTORY = Path(__file__).resolve().parent
+multiprocessing = get_context("spawn")
 
-class Transaction(Base):
-    __tablename__ = "transactions"
-    id = Column(Integer, primary_key=True, index=True)
-    distance_from_home = Column(Float)
-    distance_from_last_transaction = Column(Float)
-    ratio_to_median_purchase_price = Column(Float)
-    repeat_retailer = Column(Integer)
-    used_chip = Column(Integer)
-    used_pin_number = Column(Integer)
-    online_order = Column(Integer)
-    risk_score = Column(Float)
-    timestamp = Column(String)
-
-Base.metadata.create_all(bind=engine)
-
-# -----------------------------
-# LOAD MODELS
-# -----------------------------
-gen_model = CTGAN.load("ctgan_model.pkl")
-xgb_model = joblib.load("xgboost.pkl")
-HIGH_ALERT_THRESHOLD = 0.8
-
-# -----------------------------
-# KAFKA SETUP
-# -----------------------------
-producer = KafkaProducer(
-    bootstrap_servers="localhost:9092",
-    value_serializer=lambda v: json.dumps(v).encode("utf-8")
-)
 MAX_BYTES = 100 * 1024 * 1024
 
 # -----------------------------
 # GLOBAL STATE
 # -----------------------------
 generator_thread = None
+gen_model = None
+producer = None
 stop_event_generator = threading.Event()
 status_generator = "idle"
 
-message_queue = Queue()
+message_queue = None
 alert_connections = []
 analytics_connections = []
 
@@ -87,7 +65,7 @@ def generate(batch_size=20, sub_batch_size=10, max_bytes=MAX_BYTES, sleep_time=1
                 stop_event_generator.set()
                 break
 
-            producer.send("transaction-topic", sub_batch)
+            producer.send(TRANSACTION_TOPIC, sub_batch)
             sent_bytes += size
 
         producer.flush()
@@ -103,29 +81,33 @@ def generate(batch_size=20, sub_batch_size=10, max_bytes=MAX_BYTES, sleep_time=1
 # -----------------------------
 # PREDICTOR FUNCTION
 # -----------------------------
-def predictor_worker(queue: Queue):
-    db = SessionLocal()
+def predictor_worker(queue):
+    xgb_model = joblib.load(MODEL_DIRECTORY / "xgboost.pkl")
     consumer = KafkaConsumer(
-        "transaction-topic",
-        bootstrap_servers="localhost:9092",
+        TRANSACTION_TOPIC,
+        bootstrap_servers=KAFKA_BOOTSTRAP,
         value_deserializer=lambda v: json.loads(v.decode("utf-8")),
-        auto_offset_reset="latest"
+        group_id=CONSUMER_GROUP,
+        enable_auto_commit=False,
+        auto_offset_reset="earliest",
     )
+    try:
+        for message in consumer:
+            df = pd.DataFrame(message.value).loc[:, list(FEATURES)]
+            df["risk_score"] = xgb_model.predict(df)
+            df["timestamp"] = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S")
+            saved = persist_batch(
+                DATABASE_PATH,
+                (message.topic, message.partition, message.offset),
+                df.to_dict(orient="records"),
+            )
+            partition = TopicPartition(message.topic, message.partition)
+            consumer.commit({partition: OffsetAndMetadata(message.offset + 1, "", -1)})
+            for transaction in saved:
+                queue.put(transaction)
+    finally:
+        consumer.close()
 
-    for message in consumer:
-        sub_batch = message.value
-        df = pd.DataFrame(sub_batch)
-        df["risk_score"] = xgb_model.predict(df)
-
-        for txn in df.to_dict(orient="records"):
-            txn["timestamp"] = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S")
-            pprint.pprint(txn)
-            try:
-                db.add(Transaction(**txn))
-                db.commit()
-            except:
-                db.rollback()
-            queue.put(txn)
 
 # -----------------------------
 # ANALYTICS FUNCTION
@@ -159,27 +141,26 @@ async def broadcast_loop():
                     alert_connections.remove(ws)
 
         # ANALYTICS
-        db = SessionLocal()
-        try:
-            df = pd.read_sql(
-                "SELECT distance_from_home, distance_from_last_transaction, ratio_to_median_purchase_price, risk_score FROM transactions",
-                db.bind
-            )
-            if not df.empty:
-                payload = {
-                    "fraud_count": int((df["risk_score"] == 1).sum()),
-                    "safe_count": int((df["risk_score"] == 0).sum()),
-                    "distance_from_home_hist": compute_histogram(df, "distance_from_home"),
-                    "distance_from_last_transaction_hist": compute_histogram(df, "distance_from_last_transaction"),
-                    "purchase_ratio_hist": compute_histogram(df, "ratio_to_median_purchase_price")
-                }
-                for ws in list(analytics_connections):
-                    try:
-                        await ws.send_json(payload)
-                    except WebSocketDisconnect:
-                        analytics_connections.remove(ws)
-        finally:
-            db.close()
+        if not analytics_connections:
+            await asyncio.sleep(0.1)
+            continue
+        df = pd.read_sql(
+            "SELECT distance_from_home, distance_from_last_transaction, ratio_to_median_purchase_price, risk_score FROM transactions",
+            engine
+        )
+        if not df.empty:
+            payload = {
+                "fraud_count": int((df["risk_score"] == 1).sum()),
+                "safe_count": int((df["risk_score"] == 0).sum()),
+                "distance_from_home_hist": compute_histogram(df, "distance_from_home"),
+                "distance_from_last_transaction_hist": compute_histogram(df, "distance_from_last_transaction"),
+                "purchase_ratio_hist": compute_histogram(df, "ratio_to_median_purchase_price")
+            }
+            for ws in list(analytics_connections):
+                try:
+                    await ws.send_json(payload)
+                except WebSocketDisconnect:
+                    analytics_connections.remove(ws)
         await asyncio.sleep(0.1)
 
 # -----------------------------
@@ -187,21 +168,32 @@ async def broadcast_loop():
 # -----------------------------
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Start predictor process
-    p = Process(target=predictor_worker, args=(message_queue,))
-    p.daemon = True
+    from ctgan import CTGAN
+
+    global gen_model, producer, message_queue
+    initialize(DATABASE_PATH)
+    gen_model = CTGAN.load(MODEL_DIRECTORY / "ctgan_model.pkl")
+    producer = KafkaProducer(
+        bootstrap_servers=KAFKA_BOOTSTRAP,
+        value_serializer=lambda value: json.dumps(value).encode("utf-8"),
+    )
+    message_queue = multiprocessing.Queue()
+    p = multiprocessing.Process(target=predictor_worker, args=(message_queue,), daemon=True)
     p.start()
 
     # Start broadcast loop
     loop = asyncio.get_event_loop()
-    loop.create_task(broadcast_loop())
-
-    yield
-
-    # Cleanup
-    stop_event_generator.set()
-    p.terminate()
-    p.join()
+    broadcast_task = loop.create_task(broadcast_loop())
+    try:
+        yield
+    finally:
+        broadcast_task.cancel()
+        stop_event_generator.set()
+        p.terminate()
+        p.join()
+        await asyncio.gather(broadcast_task, return_exceptions=True)
+        producer.close(timeout=1)
+        message_queue.close()
 
 app = FastAPI(lifespan=lifespan)
 app.add_middleware(
@@ -234,6 +226,14 @@ def stop_generator():
 @app.get("/status")
 def get_status():
     return {"status": status_generator}
+
+@app.get("/quarantine")
+def get_quarantine(
+    limit: int = Query(default=50, ge=1, le=200),
+    before_id: int = Query(default=2**63 - 1, ge=1, le=2**63 - 1),
+):
+    return {"items": list_quarantined(DATABASE_PATH, limit, before_id)}
+
 
 # -----------------------------
 # WEBSOCKET ENDPOINTS
